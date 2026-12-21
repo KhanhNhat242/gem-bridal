@@ -9,6 +9,8 @@ export type Photo = {
   width: number
   height: number
   concept?: string
+  /** Điểm giữ trong khung khi ảnh bị cắt (CSS object-position), vd. '22% 18%' — dùng khi chủ thể lệch khỏi giữa ảnh */
+  focus?: string
 }
 
 const lib = (id: string) => `/images/library/${id}_n.jpg`
@@ -43,6 +45,16 @@ export const photos = {
   ),
 }
 
+/** Dải ảnh dọc tự cuộn ở section Giới thiệu */
+export const aboutStrip: Photo[] = [
+  portrait('911372549_1189769050051444_411324521012610125', 'Cận cảnh thân váy satin đính hoa ren và vòng cổ ngọc trai'),
+  portrait('938411047_1215760264118989_1847706273225598634', 'Chân dung cô dâu cài hoa trắng trên tóc, váy organza'),
+  portrait('914253037_1189768940051455_7197351950914159215', 'Cô dâu tay chống hông, váy satin đính hoa ren'),
+  portrait('920670876_1193468723014810_3806616567159627713', 'Cô dâu nghiêng đầu, váy cúp ngực đính đá'),
+  portrait('934919096_1214377147590634_7454271933892730478', 'Cô dâu váy ren hoa cùng găng tay voan'),
+  portrait('915552876_1190657536629262_2673501836758029954', 'Cô dâu váy corset ren xuyên thấu nhìn nghiêng'),
+]
+
 export const servicePhotos = {
   shoot: portrait('910539487_1189769226718093_7798868247770045438', 'Buổi chụp ảnh cưới tại studio GEM Bridal'),
   album: portrait('934144600_1210787187949630_3312188142693680019', 'Trang album cưới phong cách Luxury Bride'),
@@ -59,7 +71,8 @@ export const studioAlbum: Photo[] = [
   portrait('938411031_1215773370784345_6424465163652784906', 'Cô dâu váy ren đính đá, vòng cổ pha lê', 'Ren hoàng gia'),
   portrait('916589114_1193468749681474_3470739214655301963', 'Váy satin đính pha lê dọc thân trên nền nâu ấm', 'Satin cổ điển'),
   portrait('931037799_1210787181282964_849780236837865124', 'Cô dâu váy trễ vai đính sequin trong phòng studio', 'Trễ vai đính đá'),
-  portrait('935412810_1214377107590638_6218422657536737407', 'Váy ren công chúa với găng tay voan', 'Ren hoàng gia'),
+  // khuôn mặt nằm lệch trái (~24% chiều ngang) → giữ nét để ô dọc hẹp không cắt mặt
+  { ...portrait('935412810_1214377107590638_6218422657536737407', 'Váy ren công chúa với găng tay voan', 'Ren hoàng gia'), focus: '22% 18%' },
   portrait('936197503_1215760210785661_8278420295641198838', 'Cận cảnh cô dâu cùng tà váy organza', 'Organza nghệ thuật'),
   portrait('922545398_1193468576348158_4123301768233222114', 'Cô dâu váy satin cúp ngực đính đá', 'Satin cổ điển'),
   // — Ảnh thêm, xem trong lightbox —
@@ -88,6 +101,27 @@ export const dresses: (Photo & { name: string })[] = [
   { ...portrait('935470677_1219188363776179_4384250882438240881', 'Váy cưới satin màu champagne xếp nếp'), name: 'Satin champagne xếp nếp' },
   { ...portrait('931845903_1208588341502848_1171962321305496056', 'Váy cưới ren tay dài cổ điển'), name: 'Ren tay dài cổ điển' },
   { ...portrait('937482981_1221466746881674_1441286201821078208', 'Váy cưới ren công chúa đính đá'), name: 'Ren công chúa đính đá' },
+  { ...portrait('910270984_1189769213384761_6143747283780544833', 'Cô dâu váy satin cúp ngực đính hoa ren nổi, nền studio vàng ấm'), name: 'Satin đính hoa ren nổi' },
+  { ...portrait('920482771_1191780859850263_8116331097284432025', 'Cô dâu váy satin cúp ngực cùng khăn voan ren dài'), name: 'Satin cùng voan ren dài' },
+  { ...portrait('934144606_1214377127590636_4532857929631496196', 'Váy cưới ren hoa xòe bồng cùng găng tay voan dài'), name: 'Ren hoa găng tay voan' },
+  { ...portrait('910540840_1188529763508706_1712342544501987225', 'Váy cưới ren hoa xòe rộng trên nền studio vàng ấm'), name: 'Ren hoa xòe rộng' },
+  { ...portrait('913431426_1190657516629264_3595241112525037131', 'Váy cưới satin trơn tối giản với đuôi váy trải dài'), name: 'Satin trơn đuôi dài' },
+  { ...portrait('935032524_1219192360442446_7263867734471940483', 'Cô dâu váy ren ánh kim, cài hoa ren trên tóc, nền đen'), name: 'Ren ánh kim cài hoa' },
+  { ...portrait('914287787_1190657609962588_7817494863806773860', 'Váy cưới corset ren xuyên thấu, chân váy satin xòe'), name: 'Corset ren xuyên thấu' },
+  { ...portrait('935310129_1219188407109508_2836990284056805458', 'Váy cưới satin xếp nếp bất đối xứng trên nền đen'), name: 'Satin xếp nếp bất đối xứng' },
+  { ...portrait('921413576_1193468656348150_796034373398821469', 'Váy cưới satin trắng đính đá dọc thân trước'), name: 'Satin đính đá dọc thân' },
+  { ...portrait('936088587_1215760200785662_234949068353705230', 'Cô dâu váy organza bèo lớn, cài hoa trắng trên tóc'), name: 'Organza bèo lớn' },
+  { ...portrait('910539898_1189769116718104_3445280109339328860', 'Cô dâu váy satin đính hoa ren, đeo vòng cổ ngọc trai'), name: 'Satin vòng cổ ngọc trai' },
+  { ...portrait('935988134_1208588391502843_6336532848300124871', 'Cô dâu váy ren cổ cao tay dài trên nền trắng'), name: 'Ren cổ cao tay dài' },
+  { ...portrait('916186443_1191780916516924_133553707210523844', 'Cô dâu váy satin cúp ngực, khăn voan ren buông dài'), name: 'Satin khăn voan buông dài' },
+  { ...portrait('935915221_1219192377109111_8030917864998317315', 'Váy cưới ren công chúa cổ tim xòe bồng trên nền đen'), name: 'Ren công chúa cổ tim' },
+  { ...portrait('913629942_1190657599962589_9017713421356930088', 'Váy cưới satin cổ tim xếp nếp, dáng xòe'), name: 'Satin cổ tim xếp nếp' },
+  { ...portrait('936786902_1210787221282960_2819242869932313736', 'Cô dâu váy trễ vai đính pha lê lấp lánh'), name: 'Trễ vai đính pha lê' },
+  { ...portrait('934330106_1214377200923962_532589085037070989', 'Váy cưới ren hoa cúp ngực xòe bồng'), name: 'Ren hoa cúp ngực' },
+  { ...portrait('938276966_1221466753548340_1139301211731213560', 'Váy cưới ren xòe bồng toàn thân trên nền đen'), name: 'Ren xòe bồng cổ điển' },
+  { ...portrait('910540864_1189769130051436_2786353331900176346', 'Cận cảnh thân váy satin đính hoa ren và vòng cổ ngọc trai'), name: 'Satin đính hoa thân trên' },
+  { ...portrait('938388242_1221469870214695_2100466032190280040', 'Váy cưới satin trơn xòe bồng trên nền đen'), name: 'Satin trơn xòe bồng' },
+  { ...portrait('938446870_1219192310442451_4950008079415184109', 'Cô dâu váy ren cúp ngực, cài hoa ren trên tóc, nền đen'), name: 'Ren cúp ngực cài hoa' },
 ]
 
 export const makeupPhotos = {

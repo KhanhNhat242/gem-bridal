@@ -27,7 +27,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   )
 }
 
-export function BookingForm({ needs }: { needs: readonly string[] }) {
+export function BookingForm({ needs, consentLabel }: { needs: readonly string[]; consentLabel: string }) {
   const [state, formAction, pending] = useActionState(submitBooking, initialBookingState)
   const [clientErrors, setClientErrors] = useState<BookingErrors | null>(null)
   const dateRef = useRef<HTMLInputElement>(null)
@@ -167,11 +167,29 @@ export function BookingForm({ needs }: { needs: readonly string[] }) {
         <FieldError id="err-note" message={errors.note} />
       </div>
 
-      <div className="flex flex-col gap-4 md:col-span-2 md:flex-row md:items-center md:justify-between">
-        <p className="text-sm text-muted">
-          {nw('Thông tin của bạn chỉ dùng để GEM Bridal liên hệ tư vấn.')}
-        </p>
-        <button type="submit" disabled={pending} className={buttonClass('ink', 'w-full disabled:cursor-wait disabled:opacity-70 md:w-auto')}>
+      <div className="flex flex-col gap-5 md:col-span-2 md:flex-row md:items-start md:justify-between md:gap-10">
+        {/* Ô đồng ý liên hệ — bắt buộc (RULES R6) */}
+        <div>
+          <label className="group flex min-h-11 cursor-pointer items-start gap-3 py-1.5">
+            <input
+              type="checkbox"
+              name="consent"
+              value="yes"
+              className="peer sr-only"
+              aria-invalid={!!errors.consent}
+              aria-describedby={errors.consent ? 'err-consent' : undefined}
+            />
+            <span
+              aria-hidden
+              className="mt-px flex size-6 shrink-0 items-center justify-center rounded-[2px] border border-field text-champagne transition-[background-color,border-color,transform] duration-300 ease-lux group-hover:border-ink-soft group-active:scale-90 peer-checked:border-ink peer-checked:bg-ink peer-checked:[&>svg]:scale-100 peer-checked:[&>svg]:opacity-100 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-champagne-deep peer-aria-[invalid=true]:border-error"
+            >
+              <CheckIcon className="size-4 scale-50 opacity-0 transition-[transform,opacity] duration-300 ease-lux" />
+            </span>
+            <span className="text-[0.9375rem] leading-relaxed text-ink-soft select-none">{nw(consentLabel)}</span>
+          </label>
+          <FieldError id="err-consent" message={errors.consent} />
+        </div>
+        <button type="submit" disabled={pending} className={buttonClass('ink', 'w-full shrink-0 disabled:cursor-wait disabled:opacity-70 md:w-auto')}>
           {pending && <SpinnerIcon className="size-4 animate-spin" />}
           {pending ? 'Đang gửi…' : 'Gửi đặt lịch'}
           {!pending && <ArrowRightIcon className="size-4 transition-transform duration-500 group-hover:translate-x-1" />}

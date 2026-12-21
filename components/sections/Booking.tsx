@@ -18,7 +18,7 @@ export function Booking() {
       <div className="container-lux">
         <SectionHeading
           title={booking.title}
-          text={booking.text}
+
           align="center"
           className="mb-8 max-w-[44rem] lg:mb-12"
         />
@@ -60,7 +60,7 @@ export function Booking() {
             data-reveal="up"
             className="border border-line bg-paper p-6 md:p-10 lg:col-span-7 lg:border-l-0 xl:p-14"
           >
-            <BookingForm needs={booking.needs} />
+            <BookingForm needs={booking.needs} consentLabel={booking.consent} />
           </div>
         </div>
       </div>

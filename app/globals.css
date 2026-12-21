@@ -184,6 +184,194 @@ body {
   animation-delay: var(--d, 0ms);
 }
 
+/* Chữ nổi khối 3D ở tiêu đề Hero (components/ui/DepthText.tsx — chuyển từ React Bits).
+   Kế thừa font/cỡ chữ/giãn dòng của tiêu đề; xuống dòng được (mọi lớp cùng khung nên ngắt giống nhau). */
+.depth-text {
+  display: inline-block;
+  max-width: 100%;
+  perspective: var(--depth-text-perspective);
+  perspective-origin: 50% 48%;
+  isolation: isolate;
+}
+
+.depth-text__stage {
+  position: relative;
+  display: inline-grid;
+  max-width: 100%;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.depth-text__layer,
+.depth-text__face {
+  grid-area: 1 / 1;
+  display: inline-block;
+  font-size: var(--depth-text-font-size);
+  font-weight: var(--depth-text-font-weight);
+  line-height: inherit;
+  letter-spacing: inherit;
+  user-select: none;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  font-kerning: normal;
+  text-rendering: geometricPrecision;
+}
+
+.depth-text__layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.depth-text__layer::before {
+  content: attr(data-text);
+}
+
+.depth-text__layer--back {
+  text-shadow: var(--depth-text-shadow);
+}
+
+.depth-text--outline .depth-text__layer {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: max(1px, 0.012em) currentColor;
+}
+
+.depth-text__face {
+  position: relative;
+  z-index: 1;
+  color: var(--depth-text-face-color);
+  text-shadow: var(--depth-text-face-shadow);
+  transform: translateZ(0.6px);
+  user-select: text;
+}
+
+/* Ảnh nhỏ section Giới thiệu: bồng bềnh như trôi trên mặt nước (nhấp nhô + lắc nhẹ, chu kỳ 7s) */
+@keyframes float-water {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  25% {
+    transform: translate3d(0.2rem, -0.4rem, 0) rotate(0.8deg);
+  }
+
+  50% {
+    transform: translate3d(0, -0.65rem, 0) rotate(0deg);
+  }
+
+  75% {
+    transform: translate3d(-0.2rem, -0.35rem, 0) rotate(-0.8deg);
+  }
+}
+
+.float-water {
+  animation: float-water 7s ease-in-out infinite;
+}
+
+/* Dải ảnh dọc section Giới thiệu: cuộn từ dưới lên liên tục, dừng khi rê chuột/focus.
+   Danh sách ảnh được nhân đôi nên dịch -50% là liền mạch. */
+@keyframes marquee-up {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.marquee-up {
+  animation: marquee-up var(--marquee-duration, 45s) linear infinite;
+}
+
+.marquee-host:hover .marquee-up,
+.marquee-host:focus-within .marquee-up {
+  animation-play-state: paused;
+}
+
+/* ---------- Carousel Dịch vụ (cuộn để chuyển trang) ----------
+   JS chỉ đặt --p (tiến độ, 0 → n-1) và --t (0 khi dừng, 1 giữa lúc chuyển) trên .svc-root; mỗi thẻ có --i (thứ tự).
+   s = i - p: 0 = ảnh lớn đang active, 1..3 = dải ảnh nhỏ bên phải, < 0 = đã trượt ra bên trái.
+   Vị trí/kích thước nội suy tuyến tính giữa "ô lớn" và "ô nhỏ" → ảnh nhỏ ngoài cùng trượt trái + phóng to. */
+.svc-root {
+  --p: 0;
+  --t: 0;
+}
+
+/* Tiêu đề + nút đặt lịch mờ đi trong lúc chuyển để không bị ảnh đang phóng to đè lên */
+.svc-fade {
+  opacity: calc(1 - var(--t));
+}
+
+.svc-stage {
+  --gap: 3%;
+  --big-x: 0%;
+  --big-y: 0%;
+  --big-w: 100%;
+  --big-h: 60%;
+  --sm-x: 0%;
+  --sm-y: calc(60% + 0.75rem);
+  --sm-w: 30%;
+  --sm-h: calc(40% - 0.75rem - 3.75rem);
+
+  @media (min-width: 64rem) {
+    --gap: 1.25%;
+    --big-h: 100%;
+    --big-w: 56%;
+    --sm-x: 59.5%;
+    --sm-y: 34%;
+    --sm-w: 16.5%;
+    --sm-h: 50%;
+  }
+}
+
+.svc-card {
+  --s: calc(var(--i) - var(--p));
+  --a: clamp(0, var(--s), 1);
+  --b: max(calc(var(--s) - 1), 0);
+  --c: min(var(--s), 0);
+  position: absolute;
+  left: calc(
+    var(--big-x) + (var(--sm-x) - var(--big-x)) * var(--a) + (var(--sm-w) + var(--gap)) * var(--b) +
+      (var(--big-w) + var(--gap)) * var(--c)
+  );
+  top: calc(var(--big-y) + (var(--sm-y) - var(--big-y)) * var(--a));
+  width: calc(var(--big-w) + (var(--sm-w) - var(--big-w)) * var(--a));
+  height: calc(var(--big-h) + (var(--sm-h) - var(--big-h)) * var(--a));
+}
+
+/* Nội dung chỉ hiện khi thẻ ở vị trí lớn; nhãn nhỏ chỉ hiện khi thẻ nằm trong dải */
+.svc-card-body {
+  opacity: calc(1 - min(1, max(var(--s), calc(-1 * var(--s))) * 2.5));
+}
+
+.svc-card-label {
+  opacity: clamp(0, calc((var(--s) - 0.5) * 2.5), 1);
+}
+
+.svc-big {
+  position: absolute;
+  left: var(--big-x);
+  top: var(--big-y);
+  width: var(--big-w);
+  height: var(--big-h);
+}
+
+.svc-progress {
+  transform-origin: left;
+  transform: scaleX(calc(var(--p) / (var(--n) - 1)));
+}
+
+/* Khoá cuộn trang khi có lớp phủ đang mở (menu mobile, modal "Xem thêm" của Album) */
+html:has([data-scroll-lock]),
+html:has([data-scroll-lock]) body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 /* ---------- Lightbox ---------- */
 @keyframes lightbox-fade {
   from {
@@ -277,9 +465,18 @@ body {
     transition: none;
   }
 
+  .depth-text__stage {
+    will-change: auto;
+  }
+
+  .float-water {
+    animation: none;
+  }
+
   .lightbox-fade,
   .fade-up,
-  .check-pop {
+  .check-pop,
+  .marquee-up {
     animation: none;
   }
 }

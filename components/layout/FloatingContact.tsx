@@ -11,11 +11,11 @@ const items = [
 ]
 
 /** Vùng đã có sẵn nút liên hệ riêng → ẩn cụm nút nổi trên mobile/tablet để không che nội dung */
-const HIDE_ON_SMALL = ['#top', '#booking-form', '#cta-cuoi', 'footer']
+const HIDE_ON_SMALL = ['#top', '#dich-vu', '#booking-form', '#cta-cuoi', 'footer']
 
 /**
  * Cụm 3 nút nổi Gọi / Zalo / Messenger (F7).
- * Mobile/tablet: tự ẩn ở Hero, form đặt lịch (không che nút gửi) và footer.
+ * Mobile/tablet: tự ẩn ở Hero, carousel Dịch vụ (đã có nút đặt lịch), form đặt lịch (không che nút gửi) và footer.
  */
 export function FloatingContact() {
   const [hideOnMobile, setHideOnMobile] = useState(true)

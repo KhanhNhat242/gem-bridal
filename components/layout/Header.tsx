@@ -17,8 +17,8 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Khoá cuộn trang khi menu mở: qua thuộc tính data-scroll-lock trên menu (globals.css)
   useEffect(() => {
-    document.documentElement.style.overflow = open ? 'hidden' : ''
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
     window.addEventListener('keydown', onKey)
@@ -29,6 +29,7 @@ export function Header() {
   const logo = solid ? siteConfig.logo.dark : siteConfig.logo.light
 
   return (
+    <>
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-500 ease-lux ${
         solid
@@ -93,14 +94,19 @@ export function Header() {
         </div>
       </div>
 
-      {/* Menu mobile */}
+    </header>
+
+      {/* Menu mobile — đặt NGOÀI <header>: backdrop-blur của header làm phần tử fixed bên trong
+          bám theo header (cao 72px) thay vì cả màn hình → menu mất nền. Phủ toàn màn hình, nằm dưới header (z-50)
+          để vẫn thấy logo + nút đóng, che nút liên hệ nổi (z-40). */}
       <div
         id="mobile-menu"
-        className={`fixed inset-x-0 top-18 bottom-0 bg-ivory transition-[opacity,visibility] duration-500 ease-lux lg:hidden ${
+        data-scroll-lock={open || undefined}
+        className={`fixed inset-0 z-45 h-dvh overflow-y-auto overscroll-contain bg-ivory pt-18 transition-[opacity,visibility] duration-500 ease-lux lg:hidden ${
           open ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >
-        <nav aria-label="Điều hướng di động" className="container-lux flex h-full flex-col justify-between pt-8 pb-10">
+        <nav aria-label="Điều hướng di động" className="container-lux flex min-h-full flex-col justify-between gap-10 pt-8 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
           <ul className="flex flex-col">
             {navItems.map((item, i) => (
               <li
@@ -131,6 +137,6 @@ export function Header() {
           </div>
         </nav>
       </div>
-    </header>
+    </>
   )
 }

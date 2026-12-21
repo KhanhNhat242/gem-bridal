@@ -105,8 +105,8 @@ Trong khi địa chỉ, tỉnh/TP và khách hàng mục tiêu đều là **Cà 
 |---|---|---|
 | F1 | **Trang chủ** | Hero ảnh lớn + thông điệp Luxury Bride + CTA "Đặt lịch tư vấn" ngay màn hình đầu |
 | F2 | **Giới thiệu GEM Bridal** | Dựa trên USP ở mục 4, không bịa lịch sử/con số |
-| F3 | **Album / gallery ảnh cưới theo concept** | Lọc/phân nhóm tối thiểu **Studio** và **Ngoại cảnh**; xem ảnh lớn (lightbox) |
-| F4 | **Bộ sưu tập váy cưới** | Lưới ảnh váy, xem chi tiết/ảnh lớn; **không hiển thị giá** (chưa có bảng giá) |
+| F3 | **Album / gallery ảnh cưới theo concept** | Tab **Studio** / **Váy cưới** (tab **Ngoại cảnh** tạm ẩn tới khi có ảnh — Q9); bố cục mosaic rải tự do (12 ô, ảnh to nhỏ xen kẽ); ảnh vượt số ô → nút "Xem thêm" mở modal lưới ảnh còn lại; xem ảnh lớn (lightbox) |
+| F4 | **Bộ sưu tập váy cưới** | Gộp vào section Album (F3) dưới dạng tab "Váy cưới" (`#vay-cuoi` mở đúng tab); xem ảnh lớn; **không hiển thị giá** (chưa có bảng giá) |
 | F5 | **Dịch vụ makeup** | Trang/section riêng cho trang điểm cô dâu |
 | F6 | **Form đặt lịch tư vấn / chụp thử** | Xem đặc tả F6 bên dưới |
 | F7 | **Nút Gọi / Zalo / Messenger** | Nút nổi (floating), luôn thấy trên mobile |
@@ -124,6 +124,7 @@ Trường đề xuất (tối giản để tăng tỉ lệ gửi):
 | Nhu cầu | ✔ | chọn 1+ trong: Chụp ảnh cưới studio / Chụp ngoại cảnh / Thuê váy cưới / Trang điểm cô dâu / Tư vấn concept / Chụp thử |
 | Ngày dự kiến | ✘ | không chọn ngày trong quá khứ |
 | Ghi chú | ✘ | — |
+| Đồng ý liên hệ: "Tôi đồng ý để GEM Bridal liên hệ xác nhận lịch; thông tin được bảo mật." | ✔ | phải tick mới gửi được |
 
 - Sau khi gửi: hiện thông báo thành công rõ ràng + gợi ý nhắn Zalo để được phản hồi nhanh.
 - **Nơi nhận dữ liệu form chưa được xác định** (❓). Với demo: xử lý qua một điểm duy nhất (server action / route handler) có `TODO` rõ ràng; **không** gửi dữ liệu tới dịch vụ bên thứ ba nào khi chưa được duyệt.
@@ -160,7 +161,7 @@ Trường đề xuất (tối giản để tăng tỉ lệ gửi):
 Đã có trong repo (21/12/2026):
 - `public/images/main-logo.png` — logo gốc (nền trắng). Bản tách nền: `public/images/brand/gem-logo-dark.png` (chữ đen, dùng trên nền ngà) và `gem-logo-light.png` (chữ ngà, dùng trên nền đen).
 - `public/images/library/` — 87 ảnh từ Drive (1 file trùng `(1)`), **toàn bộ là ảnh studio**, 1366×2048 dọc; riêng `912570953_…` là ảnh ngang 2048×1366 (dùng cho Hero desktop). Danh mục ảnh dùng trên web: `lib/images.ts`.
-- **Chưa có ảnh ngoại cảnh** → tab "Ngoại cảnh" trong Album đang hiển thị trạng thái "đang cập nhật" (Q9).
+- **Chưa có ảnh ngoại cảnh** → tab "Ngoại cảnh" trong Album tạm ẩn; thêm ảnh vào `outdoorAlbum` (`lib/images.ts`) là tab tự hiện lại (Q9).
 
 Ảnh của khách phải lấy từ Drive; không dùng ảnh stock hay ảnh AI rồi trình bày như tác phẩm của GEM Bridal.
 
@@ -201,8 +202,8 @@ Demo chỉ được đánh dấu **"Xong - chờ sale gửi"** khi đạt tất 
 | Q6 | Có bảng giá / gói chụp / giờ mở cửa muốn công khai không? | Khách qua sale | Nội dung |
 | Q7 | Messenger dùng username `gembridal` có đúng không? | Sale | F7 |
 | Q8 | Có lưu ý / điều cần tránh nào không? (đang trống) | Sale | Toàn bộ |
-| Q9 | Xin bộ ảnh **ngoại cảnh** (Drive hiện chỉ có ảnh studio) để lấp tab "Ngoại cảnh" của Album | Khách qua sale | F3 |
-| Q10 | Tên chính thức các mẫu váy (web đang dùng tên mô tả theo ảnh, vd. "Ren hoa phủ toàn thân") | Khách qua sale | F4 |
+| Q9 | Xin bộ ảnh **ngoại cảnh** (Drive hiện chỉ có ảnh studio) để bật lại tab "Ngoại cảnh" của Album (đang ẩn) | Khách qua sale | F3 |
+| Q10 | Tên chính thức các mẫu váy (web đang dùng tên mô tả theo ảnh, vd. "Ren hoa phủ toàn thân"; 27 mẫu lấy từ kho ảnh Drive) | Khách qua sale | F4 |
 
 Khi một câu hỏi được trả lời: cập nhật bảng ở mục tương ứng, đổi trạng thái, xoá dòng khỏi mục 9 và ghi vào [Nhật ký thay đổi](#10-nhật-ký-thay-đổi).
 
@@ -215,3 +216,15 @@ Khi một câu hỏi được trả lời: cập nhật bảng ở mục tương
 | 21/12/2026 | Ghi nhận kho ảnh thực tế (toàn ảnh studio), thêm Q9 – Q10 | public/images |
 | 21/12/2026 | Áp dụng phong cách theo section (Bento cho Dịch vụ, Editorial Grid, micro-interactions form/tab, khối CTA cuối nền đen) — xem RULES.md R4.2. Không thêm nội dung mới ngoài mục 2–4 | Phân tích phong cách dev nhận ngày 21/12/2026 |
 | 21/12/2026 | Rà soát chống "AI slop": bỏ eyebrow/đánh số/hoạ tiết thừa, gộp CTA lặp, viết lại tiêu đề Giới thiệu – Dịch vụ – CTA cuối cho cụ thể (nội dung vẫn từ mục 2–4) — xem RULES.md R4.3 | Yêu cầu dev nhận ngày 21/12/2026 |
+| 21/12/2026 | Gộp section Váy cưới vào Album: thêm tab "Váy cưới", cụm ảnh bố cục hình trái tim (20 ô desktop / 12 ô mobile), nút "Xem thêm" mở modal ảnh còn lại; bổ sung 21 ảnh váy chưa dùng từ kho Drive — xem RULES.md R4.1, R4.2 | Yêu cầu dev nhận ngày 21/12/2026 |
+| 21/12/2026 | Tạm ẩn tab "Ngoại cảnh" trong Album (chưa có ảnh); bỏ khối "đang cập nhật". Tab tự hiện lại khi `outdoorAlbum` có ảnh | Yêu cầu dev nhận ngày 21/12/2026 |
+| 21/12/2026 | Làm lại section Giới thiệu bố cục 3 cột (nội dung / dải ảnh dọc tự cuộn, dừng khi hover / ảnh lớn); nội dung giữ nguyên từ mục 4 — xem RULES.md R4.2 | Yêu cầu dev nhận ngày 21/12/2026 |
+| 21/12/2026 | Đổi section Dịch vụ từ Bento sang carousel cuộn-để-chuyển (ảnh lớn active + dải ảnh nhỏ trượt trái, ảnh ngoài cùng phóng to thành ảnh lớn); vẫn đúng 5 dịch vụ mục 4 — xem RULES.md R4.2 | Yêu cầu dev nhận ngày 21/12/2026 |
+| 21/12/2026 | Section Trang điểm: thêm carousel quỹ đạo tròn ghim khi cuộn cho 4 phong cách makeup (desktop > 1025px), giữ bố cục cũ làm bản dự phòng; không thêm nội dung mới — xem RULES.md R4.2 | Yêu cầu dev nhận ngày 21/12/2026 |
+| 21/12/2026 | Tiêu đề Hero "Luxury Bride — Sang trọng nhưng tự nhiên": thêm hiệu ứng chữ nổi khối 3D (DepthText, React Bits — chuyển sang TypeScript, màu theo token); nội dung không đổi — xem RULES.md R4.2 | Yêu cầu dev nhận ngày 21/12/2026 |
+| 21/12/2026 | Bỏ hiệu ứng chữ nổi 3D ở dòng "Luxury Bride" (Hero), chỉ giữ ở dòng "Sang trọng nhưng tự nhiên" | Yêu cầu dev nhận ngày 21/12/2026 |
+| 21/12/2026 | Section Giới thiệu: bỏ padding trên/dưới; ảnh nhỏ trong khối nội dung có hiệu ứng bồng bềnh như trên mặt nước + dịch nhẹ theo con trỏ chuột trong phạm vi section — xem RULES.md R4.1, R4.2 | Yêu cầu dev nhận ngày 21/12/2026 |
+| 21/12/2026 | Album: ảnh có thể khai báo điểm lấy nét (`focus`) để ô hẹp không cắt mặt cô dâu. Makeup (desktop có carousel): tiêu đề căn giữa chiều ngang | Yêu cầu dev nhận ngày 21/12/2026 |
+| 21/12/2026 | Form đặt lịch (F6): thêm ô đồng ý bắt buộc "Tôi đồng ý để GEM Bridal liên hệ xác nhận lịch; thông tin được bảo mật." (kiểm tra cả client và server) | Yêu cầu dev nhận ngày 21/12/2026 |
+| 21/12/2026 | Album: đổi cụm ảnh hình trái tim sang bố cục mosaic rải tự do (12 ảnh to nhỏ từ lg, masonry trên mobile). Hero: giới hạn chiều cao tối đa trên màn hình lớn — xem RULES.md R4.1, R4.2 | Yêu cầu dev nhận ngày 21/12/2026 |
+| 21/12/2026 | Menu mobile: phủ toàn màn hình, nền ivory đặc (sửa lỗi menu bị trong suốt), khoá cuộn trang khi đang mở | Yêu cầu dev nhận ngày 21/12/2026 |

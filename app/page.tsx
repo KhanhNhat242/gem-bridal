@@ -9,7 +9,6 @@ import { Hero } from '@/components/sections/Hero'
 import { About } from '@/components/sections/About'
 import { Services } from '@/components/sections/Services'
 import { Gallery } from '@/components/sections/Gallery'
-import { Dresses } from '@/components/sections/Dresses'
 import { Makeup } from '@/components/sections/Makeup'
 import { Booking } from '@/components/sections/Booking'
 import { Location } from '@/components/sections/Location'
@@ -49,8 +48,6 @@ export default function Home() {
         <Services />
         <Divider bg="ivory" />
         <Gallery />
-        <Divider bg="paper" />
-        <Dresses />
         <Makeup />
         <Booking />
         <Divider bg="paper" />

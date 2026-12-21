@@ -2,7 +2,7 @@
  * Kiểm tra dữ liệu form đặt lịch — dùng chung cho client và server (docs/RULES.md R6).
  */
 
-export type BookingField = 'name' | 'phone' | 'needs' | 'date' | 'note'
+export type BookingField = 'name' | 'phone' | 'needs' | 'date' | 'note' | 'consent'
 export type BookingErrors = Partial<Record<BookingField, string>>
 
 export type BookingState = {
@@ -19,6 +19,8 @@ export type BookingInput = {
   needs: string[]
   date: string
   note: string
+  /** đã tick ô đồng ý liên hệ xác nhận lịch */
+  consent: boolean
 }
 
 /** SĐT Việt Nam: 10 số bắt đầu bằng 0, hoặc +84 + 9 số. Bỏ khoảng trắng/chấm/gạch. */
@@ -45,6 +47,7 @@ export function readBookingForm(formData: FormData): BookingInput {
     needs: formData.getAll('needs').map(String),
     date: String(formData.get('date') ?? '').trim(),
     note: String(formData.get('note') ?? '').trim(),
+    consent: formData.get('consent') === 'yes',
   }
 }
 
@@ -66,6 +69,8 @@ export function validateBooking(input: BookingInput, allowedNeeds: readonly stri
   }
 
   if (input.note.length > 1000) errors.note = 'Ghi chú tối đa 1000 ký tự.'
+
+  if (!input.consent) errors.consent = 'Vui lòng đồng ý để GEM Bridal liên hệ xác nhận lịch.'
 
   return errors
 }

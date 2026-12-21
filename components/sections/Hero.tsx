@@ -6,6 +6,7 @@ import { BOOKING_ANCHOR, siteConfig } from '@/lib/site-config'
 import { nw } from '@/lib/text'
 import { buttonClass } from '@/components/ui/Button'
 import { ArrowRightIcon } from '@/components/ui/icons'
+import { DepthText } from '@/components/ui/DepthText'
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
 
@@ -47,7 +48,7 @@ export function Hero() {
     <section
       id="top"
       aria-label="Giới thiệu GEM Bridal"
-      className="relative isolate flex h-svh min-h-[40rem] flex-col overflow-hidden bg-ink text-ivory lg:min-h-[42rem]"
+      className="relative isolate flex h-svh min-h-[40rem] flex-col overflow-hidden bg-ink text-ivory lg:min-h-[42rem] lg:max-h-[52rem]"
     >
       {/* Ảnh: tràn viền trên mobile, chiếm ~68% bên phải trên desktop và hoà vào nền tối */}
       <div className="absolute inset-0 -z-10 lg:left-[32%] lg:[mask-image:linear-gradient(to_right,transparent,black_28%)]">
@@ -61,9 +62,6 @@ export function Hero() {
 
       <div className="container-lux relative flex flex-1 flex-col justify-end pt-24 pb-13 lg:justify-center lg:pt-28 lg:pb-22">
         <div className="max-w-[36rem] lg:max-w-[44rem]">
-          <p className="hero-in eyebrow text-[0.6875rem] tracking-[0.2em] text-champagne sm:text-xs sm:tracking-[0.28em]" style={d(150)}>
-            {hero.eyebrow}
-          </p>
 
           <h1 className="mt-6 font-display font-medium leading-[0.98] tracking-[-0.015em]">
             <span
@@ -77,7 +75,17 @@ export function Hero() {
               style={d(450)}
             >
               <span className="sr-only">— </span>
-              {nw(hero.title)}
+              <DepthText
+                text={nw(hero.title)}
+                layers={20}
+                depth={1.2}
+                faceColor="var(--color-ivory)"
+                depthColor="var(--color-champagne-deep)"
+                tilt={7.5}
+                orbitSpeed={0.35}
+                hoverPush={0.5}
+                shadow={false}
+              />
             </span>
           </h1>
 

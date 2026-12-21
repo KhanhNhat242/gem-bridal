@@ -69,16 +69,12 @@ export const services = {
 
 export const gallery = {
   title: 'Album ảnh cưới theo từng concept',
-  tabs: { studio: 'Studio', outdoor: 'Ngoại cảnh' },
-  viewAll: 'Xem toàn bộ ảnh studio',
-  outdoorEmptyTitle: 'Album ngoại cảnh đang được cập nhật',
-  outdoorEmptyText: 'Nhắn Zalo cho GEM Bridal để xem trước các bộ ảnh ngoại cảnh và gợi ý địa điểm chụp.',
-}
-
-export const dressSection = {
-  title: 'Bộ sưu tập váy cưới cao cấp',
-  text: 'Satin, ren và organza nhiều phong cách — hẹn lịch thử váy để chọn phom dáng tôn bạn nhất.',
-  cta: 'Liên hệ để nhận báo giá',
+  text: 'Ảnh chụp tại studio GEM Bridal và bộ sưu tập váy cưới satin, ren, organza nhiều phong cách.',
+  tabs: { studio: 'Studio', outdoor: 'Ngoại cảnh', dress: 'Váy cưới' },
+  viewMore: 'Xem thêm',
+  modalTitle: { studio: 'Album Studio', outdoor: 'Album Ngoại cảnh', dress: 'Bộ sưu tập váy cưới' },
+  // Không hiển thị giá váy (REQUIREMENTS F4) → dẫn về form đặt lịch
+  dressCta: 'Hẹn lịch thử váy',
 }
 
 export const makeup = {
@@ -99,6 +95,7 @@ export const booking = {
     'Chụp thử',
   ],
   quickContact: 'Cần tư vấn ngay?',
+  consent: 'Tôi đồng ý để GEM Bridal liên hệ xác nhận lịch; thông tin được bảo mật.',
 }
 
 export const location = {

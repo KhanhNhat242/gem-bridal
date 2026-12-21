@@ -39,7 +39,6 @@ export const metadata: Metadata = {
     description,
     images: [{ url: photos.heroDesktop.src, width: photos.heroDesktop.width, height: photos.heroDesktop.height, alt: photos.heroDesktop.alt }],
   },
-  icons: { icon: '/favicon.ico' },
 }
 
 export const viewport: Viewport = {

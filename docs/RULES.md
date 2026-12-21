@@ -60,29 +60,31 @@ Nếu một yêu cầu mới mâu thuẫn với các quy tắc này hoặc với
 | `champagne-deep` | #85683A | chữ champagne trên nền sáng (đạt tương phản AA) |
 
 - **Font:** tiêu đề `font-display` = Cormorant Garamond; nội dung/form `font-sans` = Be Vietnam Pro; cả hai nạp `subsets: ['latin','vietnamese']`.
-- **Khoảng cách dọc section (mobile / desktop):** Hero cao đúng 1 màn hình (`h-svh`); Giới thiệu & Makeup `py-16 lg:py-26`; Dịch vụ, Váy cưới, Form `py-18 lg:py-28`; Album `py-18 lg:py-30`; Bản đồ `py-15 lg:py-24`; Footer `py-12 lg:py-16`.
+- **Khoảng cách dọc section (mobile / desktop):** Hero cao 1 màn hình (`h-svh`) nhưng từ lg tối đa `52rem` (≈ ½ bề ngang khi chữ co giãn ≥ 1680px) để màn lớn không bị Hero chiếm trọn; Giới thiệu không padding dọc (bố cục 3 cột sát hai đường kẻ phân tách); Makeup `py-16 lg:py-26`; Dịch vụ là khối ghim cao `100svh + 4 × 110svh` (nội dung `h-svh`); Form `py-18 lg:py-28`; Album `py-18 lg:py-30`; Bản đồ `py-15 lg:py-24`; Footer `py-12 lg:py-16`.
 - **Tiêu đề → nội dung:** `mb-8 lg:mb-12`. **Khoảng cách lưới ảnh:** `gap-4` mobile, `gap-7`–`gap-8` desktop. **Bo góc ảnh:** 0–4px (`rounded-[2px]`), không bo tròn mạnh.
 - **Token bổ sung:** `field` #928C83 (viền input/chip trên nền sáng, đạt 3:1 cho thành phần UI), `error` #A23B2A (chữ/viền lỗi form).
-- **Thứ tự nền:** Hero ink → Giới thiệu ivory → Dịch vụ paper → Album ivory → Váy paper → Makeup ink → Form ivory → Bản đồ paper → CTA cuối ink (`FinalCta`, `#cta-cuoi`) → Footer ink. Giữa 2 section nền sáng luôn đặt `<Divider bg=… />` (một đường kẻ champagne nhạt, không hoạ tiết), **không** đóng khung hộp.
+- **Thứ tự nền:** Hero ink → Giới thiệu ivory → Dịch vụ paper → Album ivory (gồm tab Váy cưới) → Makeup ink → Form ivory → Bản đồ paper → CTA cuối ink (`FinalCta`, `#cta-cuoi`) → Footer ink. Giữa 2 section nền sáng luôn đặt `<Divider bg=… />` (một đường kẻ champagne nhạt, không hoạ tiết), **không** đóng khung hộp.
 - **Tiêu đề section:** luôn dùng `components/ui/SectionHeading.tsx`. **Nút:** luôn dùng `buttonClass()` / `ButtonLink` trong `components/ui/Button.tsx`.
-- **Lưới không để ô trống:** số ảnh/thẻ phải chia hết cho số cột ở mọi breakpoint (vd. Album 9 ảnh với ảnh đầu 2×2; Dịch vụ Bento 5 ô = 1 lớn + 1 ngang + 2 nhỏ + banner ngang toàn hàng; Váy 6 mẫu = 3×2, 6×1 ở 2xl).
+- **Lưới không để ô trống:** số ảnh/thẻ phải chia hết cho số cột ở mọi breakpoint (vd. Album mosaic: 12 ô từ `lg` / masonry 2–3 cột dưới lg, tab ít hơn 12 ảnh thì masonry ở mọi màn hình; Dịch vụ: 1 ảnh lớn + dải ảnh nhỏ trong carousel).
 - **Màn hình lớn:** từ 1680px trở lên toàn bộ bố cục phóng theo bề ngang (`html { font-size: calc(100vw / 105) }`) → không có khoảng trống thừa hai bên. Kích thước/khoảng cách dùng đơn vị Tailwind (rem), không dùng px cố định cho layout.
-- **Nút nổi Gọi/Zalo/Messenger** (`FloatingContact`): trên mobile/tablet tự ẩn ở Hero, form đặt lịch, CTA cuối và footer; không hiệu ứng pulse; không đặt nội dung tương tác quan trọng sát mép phải-dưới trên desktop.
+- **Nút nổi Gọi/Zalo/Messenger** (`FloatingContact`): trên mobile/tablet tự ẩn ở Hero, carousel Dịch vụ, form đặt lịch, CTA cuối và footer; không hiệu ứng pulse; không đặt nội dung tương tác quan trọng sát mép phải-dưới trên desktop.
 
 ### R4.2 Phong cách theo section (áp dụng 21/12/2026)
 
 | Section | Phong cách | Quy tắc |
 |---|---|---|
 | Toàn trang | Minimalist Monochrome | Nền ivory/paper/ink, champagne chỉ làm điểm nhấn; không gradient màu, không đổ bóng nặng |
-| Hero + tiêu đề section | Exaggerated Minimalism + Hero-Centric | Tiêu đề Cormorant cỡ lớn (`SectionHeading`), không glow/pulse/blob sáng; Hero chỉ 1 màn hình |
-| Giới thiệu, Album, Makeup | Editorial Grid | Bố cục lệch kiểu tạp chí (ảnh lớn + ảnh chi tiết chồng, lưới không đều); Album ảnh đầu 2×2 |
-| Dịch vụ | Bento Box Grid | "Chụp ảnh cưới" là ô lớn nhất; "Tư vấn concept" là banner ink tiêu đề champagne; ô là nội dung tĩnh, **một** nút đặt lịch dưới lưới; bo góc vẫn `rounded-[2px]` |
-| Váy cưới (F4) | Lưới thẻ đồng đều | Không dùng bento/editorial cho catalog |
+| Hero + tiêu đề section | Exaggerated Minimalism + Hero-Centric | Tiêu đề Cormorant cỡ lớn (`SectionHeading`), không glow/pulse/blob sáng; Hero chỉ 1 màn hình. Dòng tiêu đề Hero "Sang trọng nhưng tự nhiên" dùng chữ nổi khối 3D `DepthText` (`components/ui/DepthText.tsx`, React Bits; dòng "Luxury Bride" để chữ phẳng): nghiêng nhẹ tự xoay + theo chuột, màu khối `champagne-deep`, không bóng đổ; lớp khối vẽ bằng `::before` (không nhân bản chữ trong DOM); reduced-motion đứng yên |
+| Giới thiệu | Editorial 3 cột | Trái: khối nội dung nền paper (ảnh nhỏ bồng bềnh như trên mặt nước — `.float-water` — và dịch/nghiêng nhẹ theo chuột khi chuột trong section — `PointerFloat`, chỉ chuột/bút, tắt khi reduced-motion → tiêu đề → giới thiệu → đường kẻ → 4 USP, căn giữa trong cột); giữa: dải ảnh dọc tự cuộn từ dưới lên (`.marquee-up`, dừng khi hover/focus, tắt khi reduced-motion); phải: ảnh lớn. Ảnh giữ màu gốc, không chuyển đen trắng |
+| Makeup | Carousel quỹ đạo tròn (desktop) / Editorial Grid (dự phòng) | Desktop > 1025px, không reduced motion: tiêu đề căn giữa chiều ngang phía trên, khung ghim sticky (~90svh/mục): tên 4 phong cách (trái, champagne khi active) và ảnh (phải) xoay trên hai quỹ đạo tròn ngược chiều (`MakeupRoll.tsx`, JS thuần). Thẻ chỉ có ảnh (chưa có mô tả phong cách — không bịa); `rounded-[2px]`, không bóng đổ. Màn nhỏ / reduced motion: ảnh bìa + lưới 4 phong cách. Không đặt `overflow-hidden` lên section (hỏng sticky) |
+| Album (Studio / Váy cưới; Ngoại cảnh tự hiện khi có ảnh) | Mosaic rải tự do | Từ lg: 12 ảnh to nhỏ khác nhau đặt rải trên mặt bằng tỉ lệ 100:46 (vị trí % cố định trong `MOSAIC`, GalleryTabs.tsx), không chồng nhau, ảnh đầu danh sách vào ô lớn nhất; dưới lg: masonry 2–3 cột khung cao thấp xen kẽ. Không chấm tròn/hoạ tiết trang trí. Ô ảnh cách nhau bằng khe nền ivory, `rounded-[2px]`, **không** khung trắng/bóng đổ; ảnh còn lại xem qua nút "Xem thêm" → modal lưới đều → lightbox |
+| Dịch vụ | Carousel cuộn-để-chuyển | Section ghim (sticky), mỗi dịch vụ ~110svh cuộn; trái: ảnh lớn = dịch vụ active (tên + mô tả + **một** nút đặt lịch dùng chung); phải: tiêu đề + dải ảnh nhỏ trượt sang trái, ảnh nhỏ ngoài cùng trượt + phóng to thành ảnh lớn; điều hướng 01 — 05 + mũi tên (cuộn trang tới dịch vụ). CSS nội suy từ `--p` (`.svc-*` trong globals.css); reduced-motion: chuyển thẳng không nội suy; bo góc `rounded-[2px]` |
+| Modal "Xem thêm" | Lưới thẻ đồng đều | Ảnh còn lại của tab, bấm mở lightbox |
 | Form, tab, lightbox, nút nổi | Micro-interactions | Chip chọn đổi **nền + dấu tick** (không chỉ đổi màu); spinner khi gửi; lỗi `fade-up` cạnh trường; thành công `check-pop` + `aria-live`; tab đổi bằng phím mũi tên; nhấn có `active:scale` |
-| Khối tối (Makeup, CTA cuối, ô 5 Dịch vụ) | — | Tiêu đề champagne trên nền ink |
+| Khối tối (Makeup, CTA cuối) | — | Tiêu đề champagne trên nền ink |
 | Mọi nơi | Accessible & Ethical | Vùng bấm ≥ 44px (`min-h-11`), `:focus-visible` viền champagne-deep, label thật cho input, alt tiếng Việt, tôn trọng reduced-motion |
 
-- **Cấm:** dark mode tự động, phong cách vintage, parallax, social proof (đánh giá/số liệu), soft UI/neumorphism, glassmorphism — ngoại lệ duy nhất: header trong suốt trên Hero được `backdrop-blur` nhẹ.
+- **Cấm:** dark mode tự động, phong cách vintage, parallax theo cuộn trang (ngoại lệ đã duyệt: ảnh nhỏ section Giới thiệu dịch nhẹ theo chuột), social proof (đánh giá/số liệu), soft UI/neumorphism, glassmorphism — ngoại lệ duy nhất: header trong suốt trên Hero được `backdrop-blur` nhẹ.
 - Chữ champagne (`text-champagne`) chỉ trên nền tối; chữ nhấn trên nền sáng dùng `text-champagne-deep`.
 
 ### R4.3 Chống "AI slop" (áp dụng 21/12/2026)
@@ -119,6 +121,7 @@ Mỗi chi tiết phải truyền tải thông tin hoặc phục vụ hành độ
 
 ## R6. Form đặt lịch
 
+- Ô đồng ý liên hệ (`consent`) là bắt buộc: chưa tick thì báo lỗi cạnh ô và không gửi.
 - Validate cả client **và** server. SĐT Việt Nam: `^(0|\+84)\d{9}$` sau khi bỏ khoảng trắng/dấu chấm.
 - Có trạng thái loading, thành công, lỗi; chặn gửi trùng (disable nút khi đang gửi).
 - Xử lý submit tại **một** server action/route handler duy nhất. Khi chưa có nơi nhận (Q4), để `TODO(backend):` rõ ràng — **không** gửi dữ liệu khách ra dịch vụ bên thứ ba chưa được duyệt, không giả vờ đã gửi email/SMS.
