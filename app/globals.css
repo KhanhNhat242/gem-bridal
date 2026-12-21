@@ -1,0 +1,285 @@
+@layer theme, base, antd, components, utilities;
+
+@import "tailwindcss";
+
+/* ============================================================
+   GEM Bridal — Design tokens (docs/RULES.md R4)
+   Màu đề xuất, chưa chốt với khách → chỉ sửa ở đây.
+   ============================================================ */
+@theme inline {
+  --color-ivory: #faf8f5;          /* nền chính */
+  --color-paper: #ffffff;          /* nền xen kẽ */
+  --color-ink: #141312;            /* khối nền tối */
+  --color-ink-soft: #1f1d1b;       /* chữ chính */
+  --color-muted: #6b655e;          /* chữ phụ */
+  --color-muted-light: #b9b1a6;    /* chữ phụ trên nền tối */
+  --color-line: #e8e2d9;           /* viền mảnh */
+  --color-champagne: #c5a46d;      /* màu nhấn (khớp logo) */
+  --color-champagne-soft: #e6d7bc; /* đường kẻ champagne nhạt */
+  --color-champagne-deep: #85683a; /* chữ champagne trên nền sáng (đạt AA) */
+  --color-field: #928c83;
+  --color-error: #a23b2a;          /* thông báo lỗi form (5.9:1 trên nền trắng) */          /* viền ô nhập liệu (đạt 3:1 trên nền sáng, không dùng cho chữ) */
+
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Màn hình rất lớn: phóng toàn bộ bố cục theo bề ngang (đơn vị rem)
+     → không còn khoảng trống thừa hai bên, tỉ lệ giữ nguyên như 1680px */
+  @media (min-width: 1680px) {
+    html {
+      font-size: calc(100vw / 105);
+    }
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink-soft);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    border-color: var(--color-line);
+  }
+
+  /* Không để 1 chữ rớt xuống dòng cuối: kết hợp với helper nw() (lib/text.ts) */
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p, li, figcaption, blockquote, dd, label {
+    text-wrap: pretty;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  /* Accessible & Ethical: viền focus rõ ở mọi phần tử tương tác */
+  :focus-visible {
+    outline: 2px solid var(--color-champagne-deep);
+    outline-offset: 3px;
+  }
+
+  .bg-ink :focus-visible,
+  footer :focus-visible {
+    outline-color: var(--color-champagne);
+  }
+
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-ink);
+  }
+}
+
+/* Chặn tràn ngang (phần tử data-reveal đang dịch ra ngoài trước khi hiện) */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* ---------- Tiện ích dùng chung ---------- */
+@utility container-lux {
+  width: 100%;
+  max-width: 105rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (min-width: 48rem) {
+    padding-inline: 2.5rem;
+  }
+
+  @media (min-width: 80rem) {
+    padding-inline: 4rem;
+  }
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* ---------- Hiệu ứng xuất hiện khi cuộn ---------- */
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 1s ease,
+    transform 1s var(--ease-lux);
+}
+
+[data-reveal]:not(.is-revealed) {
+  transition-duration: 0.35s;
+}
+
+[data-reveal='left'] {
+  transform: translateX(-56px);
+}
+
+[data-reveal='right'] {
+  transform: translateX(56px);
+}
+
+[data-reveal='up'] {
+  transform: translateY(40px);
+}
+
+[data-reveal='blur'] {
+  transform: translateY(18px);
+  filter: blur(8px);
+  transition:
+    opacity 1s ease,
+    transform 1s var(--ease-lux),
+    filter 1s ease;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal] .reveal-zoom {
+  transform: scale(1.18);
+  transition: transform 1.6s var(--ease-lux);
+}
+
+[data-reveal].is-revealed .reveal-zoom {
+  transform: scale(1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* ---------- Hero ---------- */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-in {
+  opacity: 0;
+  animation: hero-in 1.2s var(--ease-lux) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+/* ---------- Lightbox ---------- */
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lightbox-fade {
+  animation: lightbox-fade 0.35s ease-out;
+}
+
+/* ---------- Micro-interactions ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Chuyển tab Studio ↔ Ngoại cảnh, thông báo lỗi form */
+.fade-up {
+  animation: fade-up 0.5s var(--ease-lux) both;
+}
+
+@keyframes check-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-20deg);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.12) rotate(4deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Dấu hiệu thành công khi gửi form */
+.check-pop {
+  animation: check-pop 0.7s var(--ease-lux) both;
+}
+
+/* Ẩn thanh cuộn ngang của carousel nhưng vẫn cuộn được */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal],
+  .hero-in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+    animation: none;
+  }
+
+  [data-reveal] .reveal-zoom {
+    transform: none;
+    transition: none;
+  }
+
+  .lightbox-fade,
+  .fade-up,
+  .check-pop {
+    animation: none;
+  }
+}
